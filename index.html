@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Soal Jawab (Q&A) Kepimpinan — Lumina Spark</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a5f;
+      --primary-light: #e0eaf5;
+      --accent: #0f766e;
+      --lumina-red: #dc2626;
+      --lumina-green: #16a34a;
+      --lumina-blue: #2563eb;
+      --lumina-purple: #7c3aed;
+      --lumina-yellow: #ca8a04;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f766e 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .brand-title p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+    .container {
+      max-width: 1180px;
+      margin: -18px auto 0;
+      padding: 0 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+    }
+    .stat-card.red { border-top-color: var(--lumina-red); }
+    .stat-card.green { border-top-color: var(--lumina-green); }
+    .stat-card.blue { border-top-color: var(--lumina-blue); }
+    .stat-card.purple { border-top-color: var(--lumina-purple); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      margin-top: 8px;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--lumina-green), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #e2e8f0; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .qa-card.mastered {
+      border-left: 5px solid var(--lumina-green);
+    }
+
+    .qa-header {
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .qa-header:hover { background: #f8fafc; }
+
+    .qa-badge {
+      flex-shrink: 0;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .qa-title-wrap {
+      flex: 1;
+    }
+    .qa-cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .qa-q {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .qa-q-secondary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .qa-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .check-mastered {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--lumina-green);
+      cursor: pointer;
+    }
+
+    .toggle-icon {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .qa-card.open .toggle-icon { transform: rotate(180deg); }
+
+    .qa-body {
+      display: none;
+      padding: 0 18px 18px 18px;
+      border-top: 1px solid #f1f5f9;
+      background: #fcfdff;
+    }
+    .qa-card.open .qa-body { display: block; }
+
+    .answer-block {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .answer-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .answer-text {
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header { background: #1e3a5f !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar, .controls-top, .qa-controls { display: none !important; }
+      .container { margin-top: 12px; max-width: 100%; }
+      .qa-body { display: block !important; }
+      .qa-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1 id="pageTitle">Dashboard Soal Jawab (Q&amp;A) Kepimpinan</h1>
+        <p id="pageSubtitle">Pegawai Pendidikan Islam Johor • Berasaskan Profil Lumina Spark (Mohd Faiz Bin Rohani)</p>
+      </div>
+      <div class="controls-top">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="ms">BM</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="dual">Dwi / Dual</button>
+        </div>
+        <button class="btn-outline" onclick="window.print()" id="printBtn">Cetak A4</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-label" id="statTotalLabel">Jumlah Soalan &amp; Jawapan</div>
+        <div class="stat-value" id="statTotal">30</div>
+        <div class="stat-sub" id="statTotalSub">6 Domain Kepimpinan Utama</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label" id="statMasteredLabel">Tahap Penguasaan</div>
+        <div class="stat-value"><span id="statMastered">0</span> / 30</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label" id="statPersonaLabel">Teras Persona (Everyday)</div>
+        <div class="stat-value" style="font-size:1.15rem;">Tough 98% • Collab 97%</div>
+        <div class="stat-sub">Structured 89% • Empathetic 95%</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label" id="statStressLabel">Kewaspadaan Tekanan</div>
+        <div class="stat-value" style="font-size:1.15rem;">Change Res. 84%</div>
+        <div class="stat-sub">Lost in Details 81% • Goal Fix. 73%</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Cari soalan, kata kunci, atau kualiti Lumina..." />
+        </div>
+        <div class="action-btns">
+          <button class="btn-sm" id="expandAllBtn">Buka Semua</button>
+          <button class="btn-sm" id="collapseAllBtn">Tutup Semua</button>
+          <button class="btn-sm" id="resetProgressBtn">Reset Tandaan</button>
+        </div>
+      </div>
+      <div class="chips" id="categoryChips"></div>
+    </section>
+
+    <section class="qa-list" id="qaList"></section>
+  </main>
+
+  <script>
+    const categories = [
+      { id: "all", ms: "Semua Kategori (30)", en: "All Categories (30)" },
+      { id: "strategic", ms: "1. Kepimpinan Strategik & Dasar", en: "1. Strategic Leadership & Policy" },
+      { id: "supervision", ms: "2. Penyeliaan & Kualiti PdP", en: "2. Supervision & T&L Quality" },
+      { id: "change", ms: "3. Perubahan & Pendigitalan", en: "3. Change & Digitalisation" },
+      { id: "governance", ms: "4. Keputusan & Tadbir Urus", en: "4. Decisions & Governance" },
+      { id: "comm", ms: "5. Komunikasi & Konflik", en: "5. Communication & Conflict" },
+      { id: "stress", ms: "6. Tekanan & Ketahanan Diri", en: "6. Stress & Resilience" }
+    ];
+
+    const qaData = [
+      // 1. Strategic
+      {
+        id: 1, cat: "strategic",
+        q_ms: "Apakah peranan utama seorang Pegawai Pendidikan Islam di Johor dalam menterjemahkan dasar pendidikan dan nilai agama kepada tindakan di lapangan?",
+        a_ms: "Peranan utamanya ialah menjadi jambatan antara perancangan dasar, garis panduan, dan aspirasi pendidikan Islam dengan pelaksanaan sebenar di sekolah dan komuniti. Dengan skor Purposeful (88%) dan Logical (91%), saya melihat kejelasan hala tuju serta alasan yang rasional sebagai asas penting supaya setiap program difahami tujuannya, bukan sekadar memenuhi senarai semak.",
+        q_en: "What is the primary role of an Islamic Education Officer in Johor in translating educational policies and religious values into action on the ground?",
+        a_en: "The primary role is to act as a bridge between policy planning, guidelines, and Islamic education aspirations with actual implementation in schools and communities. With high Purposeful (88%) and Logical (91%) scores, I view clear direction and rational justification as essential so every programme's purpose is understood rather than merely treated as a checklist."
+      },
+      {
+        id: 2, cat: "strategic",
+        q_ms: "Bagaimana anda memastikan keseimbangan antara mengekalkan tradisi keilmuan Islam di Johor dengan tuntutan cabaran pendidikan semasa?",
+        a_ms: "Profil saya menonjolkan gabungan Cautious (72%) dan Evidence-Based (62%) bersama Imaginative (70%). Tradisi dan ketertiban memberikan akar identiti serta kestabilan, manakala pendekatan berteraskan fakta dan idea kreatif membantu menyesuaikan kaedah penyampaian agar kekal relevan dengan generasi semasa tanpa menjejaskan prinsip asas.",
+        q_en: "How do you balance preserving the Islamic scholarly tradition in Johor with the demands of contemporary education?",
+        a_en: "My profile reflects a blend of Cautious (72%) and Evidence-Based (62%) alongside Imaginative (70%). Tradition and order provide identity and stability, while fact-based thinking and creative ideas help adapt delivery methods so they stay relevant to today's generation without compromising core principles."
+      },
+      {
+        id: 3, cat: "strategic",
+        q_ms: "Apabila berdepan kekangan sumber atau kekaburan arahan dalam sesuatu inisiatif, bagaimana anda menetapkan keutamaan?",
+        a_ms: "Saya cenderung memfokuskan perbincangan dan usaha pada matlamat yang jelas serta langkah yang paling praktikal dan boleh dicapai dahulu. Dengan Discipline Driven (92%) dan Reliable (94%), saya menyusun keutamaan berdasarkan impak, kebolehlaksanaan, dan garis masa supaya pasukan tidak terbelah fokus.",
+        q_en: "When facing resource constraints or ambiguous instructions in an initiative, how do you set priorities?",
+        a_en: "I focus discussions and efforts on clear goals and the most practical, achievable steps first. With Discipline Driven (92%) and Reliable (94%), I prioritise based on impact, feasibility, and timelines so the team stays aligned and focused."
+      },
+      {
+        id: 4, cat: "strategic",
+        q_ms: "Bagaimana anda membina budaya kerja berprestasi tinggi dalam kalangan pegawai, penyelia, dan warga kerja di bawah seliaan?",
+        a_ms: "Saya menggalakkan penglibatan bersama dalam perancangan dan penyelesaian masalah agar setiap ahli rasa dimiliki dan bertanggungjawab. Gabungan Collaborative (96%) dan Sociable (84%) membantu mewujudkan suasana kerja yang saling menyokong, manakala Takes Charge (72%) memastikan keputusan dan hala tuju tetap jelas apabila diperlukan.",
+        q_en: "How do you build a high-performing work culture among officers, supervisors, and staff under your supervision?",
+        a_en: "I encourage collective involvement in planning and problem-solving so every member feels ownership and accountability. The combination of Collaborative (96%) and Sociable (84%) fosters a supportive environment, while Takes Charge (72%) ensures clear direction and decisive leadership when needed."
+      },
+      {
+        id: 5, cat: "strategic",
+        q_ms: "Apakah cabaran paling besar dalam kepimpinan pendidikan Islam di peringkat daerah/negeri, dan bagaimana anda menghadapinya?",
+        a_ms: "Cabarannya termasuk variasi tahap kesiapsiagaan institusi, beban tugas operasi yang padat, serta keperluan mengimbangi pematuhan prosedur dengan keperluan segera di lapangan. Saya menghadapinya melalui perancangan berstruktur, komunikasi terbuka, serta penetapan sasaran yang realistik dan terukur.",
+        q_en: "What is the biggest challenge in Islamic education leadership at the district or state level, and how do you address it?",
+        a_en: "Key challenges include varying levels of institutional readiness, heavy operational workloads, and balancing procedural compliance with urgent ground-level needs. I address these through structured planning, open communication, and setting realistic, measurable targets."
+      },
+      // 2. Supervision
+      {
+        id: 6, cat: "supervision",
+        q_ms: "Bagaimana anda mendekati guru atau pentadbir sekolah yang menunjukkan prestasi kurang memuaskan dalam pengajaran dan pembelajaran (PdP) atau pengurusan?",
+        a_ms: "Saya memulakan dengan pendekatan empati (Empathetic 81%) dan perbincangan yang terfokus untuk memahami punca sebenar—sama ada isu kemahiran, beban tugas, sokongan sumber, atau salah faham prosedur. Setelah fakta jelas, saya menetapkan langkah penambahbaikan yang spesifik dan berjadual dengan sikap yang jujur serta berterus terang secara berhemah.",
+        q_en: "How do you approach a teacher or school administrator showing underperformance in teaching and learning (T&L) or management?",
+        a_en: "I begin with empathy (Empathetic 81%) and a focused conversation to uncover the root cause—whether skills gaps, workload, resource support, or procedural misunderstandings. Once the facts are clear, I establish specific, scheduled improvement steps candidly and tactfully."
+      },
+      {
+        id: 7, cat: "supervision",
+        q_ms: "Bagaimana anda memberi maklum balas konstruktif tanpa menjatuhkan semangat atau motivasi warga pendidik?",
+        a_ms: "Saya membiasakan diri untuk mengiktiraf usaha dan kekuatan mereka terlebih dahulu (Collaborative 96%, Accommodating 73%), kemudian menyampaikan teguran atau ruang penambahbaikan secara berstruktur, objektif, dan berfokus kepada penyelesaian masalah—bukan menyerang peribadi.",
+        q_en: "How do you deliver constructive feedback without demoralising educators?",
+        a_en: "I make a habit of acknowledging their effort and strengths first (Collaborative 96%, Accommodating 73%), then delivering areas for improvement in a structured, objective, and solution-oriented manner rather than making it personal."
+      },
+      {
+        id: 8, cat: "supervision",
+        q_ms: "Bagaimana anda menyokong guru baharu atau pendidik yang sedang menyesuaikan diri dengan tuntutan tugas?",
+        a_ms: "Saya percaya kepada bimbingan yang menyokong perkembangan mereka secara berperingkat sambil memberi ruang keyakinan. Sebagai seseorang yang menghargai kerjasama dan kejayaan bersama, saya menggalakkan perkongsian amalan baik sesama rakan sekerja serta memastikan mereka jelas tentang ekspektasi utama tugasan.",
+        q_en: "How do you support new teachers or educators who are still adapting to job demands?",
+        a_en: "I believe in progressive coaching that builds confidence step by step. Valuing collaboration and shared success, I encourage peer sharing of best practices while ensuring they are clear on key expectations."
+      },
+      {
+        id: 9, cat: "supervision",
+        q_ms: "Apakah pendekatan anda apabila melawat atau memantau institusi pendidikan agar ia dilihat sebagai bimbingan, bukan sekadar pemeriksaan?",
+        a_ms: "Saya menekankan tujuan bersama—iaitu meningkatkan kualiti pengalaman belajar murid dan memudahkan urusan pentadbiran yang berkesan. Perbincangan bersemuka yang fokus, mendengar pandangan pihak sekolah, serta merumuskan tindakan susulan yang jelas membantu menjadikan sesi pemantauan lebih membina.",
+        q_en: "How do you approach school visits and monitoring so they are viewed as coaching rather than mere inspection?",
+        a_en: "I emphasise our shared goal: improving students' learning experience and enabling effective administration. Focused face-to-face discussions, listening to the school's perspective, and agreeing on clear follow-up actions make monitoring constructive."
+      },
+      {
+        id: 10, cat: "supervision",
+        q_ms: "Bagaimana anda menggalakkan guru berkongsi amalan terbaik antara sekolah dalam daerah atau negeri?",
+        a_ms: "Saya gemar menghubungkan individu dan kumpulan yang berbeza agar idea serta pengalaman dapat dikongsi secara terbuka. Apabila kejayaan rakan sekerja diketengahkan secara tulus, ia mewujudkan semangat saling belajar dan menaikkan standard keseluruhan secara organik.",
+        q_en: "How do you encourage teachers to share best practices across schools in the district or state?",
+        a_en: "I enjoy connecting different individuals and groups so ideas and experiences flow openly. When colleagues' successes are genuinely recognised, it builds a culture of peer learning and organically raises overall standards."
+      },
+      // 3. Change & Digitalisation
+      {
+        id: 11, cat: "change",
+        q_ms: "Dalam profil Lumina Spark anda, skor Adaptable (1%), Flexible (1%), dan Spontaneous (1%) adalah sangat rendah berbanding Structured (72%) dan Reliable (94%). Bagaimana anda mengurus perubahan sistem atau kaedah baharu?",
+        a_ms: "Saya mengakui secara terbuka bahawa secara semula jadi saya lebih selesa dengan perancangan yang teratur, kaedah yang teruji, dan kestabilan. Untuk mengurus perubahan dengan baik, saya tidak menolak idea baharu semata-mata kerana ia berbeza, sebaliknya menguji keberkesanannya melalui bukti, menetapkan fasa peralihan yang jelas, dan melibatkan pasukan supaya perubahan itu masuk akal serta boleh dilaksanakan.",
+        q_en: "In your Lumina Spark profile, Adaptable (1%), Flexible (1%), and Spontaneous (1%) are very low compared to Structured (72%) and Reliable (94%). How do you manage systemic change or new methods?",
+        a_en: "I openly acknowledge that I naturally prefer organised plans, proven methods, and stability. To manage change well, I avoid dismissing new ideas simply because they are unfamiliar; instead, I test them using evidence, set clear transition phases, and involve the team so change is logical and executable."
+      },
+      {
+        id: 12, cat: "change",
+        q_ms: "Bagaimana anda memanfaatkan teknologi atau sistem digital untuk meringankan beban pentadbiran dan meningkatkan ketepatan data?",
+        a_ms: "Kekuatan saya pada aspek Evidence-Based (62%), Logical (91%), dan Structured (72%) sangat membantu dalam menyusun maklumat, mengurangkan kerja berulang secara manual, dan membuat keputusan berasaskan rekod yang tepat. Namun, saya perlu berwaspada agar tidak terlalu asyik mengumpul atau meneliti data hingga melambatkan tindakan atau mengabaikan gambaran besar.",
+        q_en: "How do you leverage technology or digital systems to reduce administrative burden and improve data accuracy?",
+        a_en: "My strengths in Evidence-Based (62%), Logical (91%), and Structured (72%) help organise information, eliminate repetitive manual tasks, and support accurate record-based decisions. At the same time, I stay mindful not to get overly absorbed in data analysis at the expense of timely action or the bigger picture."
+      },
+      {
+        id: 13, cat: "change",
+        q_ms: "Bagaimana anda menangani tentangan atau kebimbangan warga kerja terhadap sesuatu perubahan baharu?",
+        a_ms: "Saya mendengar dahulu kebimbangan mereka tanpa menafikannya, kerana sering kali kebimbangan berpunca daripada kurang jelas tentang kesan perubahan terhadap tugas harian. Saya menerangkan rasional perubahan langkah demi langkah, berkongsi bukti atau contoh kejayaan, dan memberi ruang penyesuaian secara berperingkat.",
+        q_en: "How do you address staff resistance or anxiety toward new changes?",
+        a_en: "I listen first without dismissing their concerns, as resistance often stems from uncertainty about day-to-day impact. I explain the rationale step by step, share evidence or successful examples, and allow phased adaptation."
+      },
+      {
+        id: 14, cat: "change",
+        q_ms: "Bilakah masanya seorang pemimpin perlu mengekalkan cara lama, dan bilakah masanya perlu berubah?",
+        a_ms: "Cara lama wajar dikekalkan apabila ia terbukti berkesan, selaras dengan prinsip dan peraturan yang sah, serta memberi kestabilan. Perubahan perlu dilakukan apabila kaedah sedia ada tidak lagi memenuhi keperluan semasa, menimbulkan kesesakan proses, atau menghalang pencapaian hasil yang lebih baik.",
+        q_en: "When should a leader preserve traditional methods, and when is it time to change?",
+        a_en: "Traditional methods should be kept when they remain effective, align with valid principles and regulations, and provide stability. Change is necessary when existing approaches no longer meet current needs, create bottlenecks, or hinder better outcomes."
+      },
+      {
+        id: 15, cat: "change",
+        q_ms: "Bagaimana anda melatih diri untuk membuat keputusan yang lebih pantas apabila keadaan memerlukan tindakan segera?",
+        a_ms: "Saya sedar bahawa terlalu lama menganalisis atau menunggu kesempurnaan maklumat boleh melambatkan tindakan. Dalam situasi mendesak, saya menetapkan had masa yang jelas untuk meneliti fakta kritikal, membuat keputusan berasaskan maklumat mencukupi, dan memaklumkan pihak berkaitan dengan segera.",
+        q_en: "How do you train yourself to make faster decisions when urgent action is required?",
+        a_en: "I recognise that over-analysing or waiting for perfect information can delay action. In urgent situations, I set a strict time limit to review critical facts, decide based on sufficient information, and communicate promptly with stakeholders."
+      },
+      // 4. Governance & Decisions
+      {
+        id: 16, cat: "governance",
+        q_ms: "Bagaimana anda memastikan setiap keputusan yang dibuat adalah adil, telus, dan berintegriti?",
+        a_ms: "Saya menggabungkan pertimbangan logik dan fakta (Logical 91%, Evidence-Based 62%) dengan kepekaan terhadap kesan kepada manusia (Empathetic 81%). Keputusan yang adil memerlukan kriteria yang konsisten, penjelasan yang jelas, serta kesediaan untuk meneliti semua sudut sebelum muktamad.",
+        q_en: "How do you ensure every decision made is fair, transparent, and grounded in integrity?",
+        a_en: "I combine logical and factual reasoning (Logical 91%, Evidence-Based 62%) with sensitivity to human impact (Empathetic 81%). Fair decisions require consistent criteria, clear explanations, and willingness to examine all angles before finalising."
+      },
+      {
+        id: 17, cat: "governance",
+        q_ms: "Apakah tindakan anda apabila wujud percanggahan antara ketetapan prosedur/peraturan dengan keperluan segera di lapangan?",
+        a_ms: "Saya menilai dahulu tahap risiko, pematuhan, dan kesan sesuatu tindakan. Saya menghormati peraturan dan ketertiban, namun apabila prosedur menghalang penyelesaian yang wajar, saya mencari jalan penyelesaian yang sah dan teratur sambil memastikan pihak terlibat dimaklumkan agar tindakan kekal berakauntabiliti.",
+        q_en: "What do you do when there is tension between strict procedures/policies and urgent ground-level needs?",
+        a_en: "I first assess the risk level, compliance, and impact. While I respect rules and order, when red tape blocks a reasonable solution, I look for lawful, orderly workarounds while keeping relevant parties informed to maintain full accountability."
+      },
+      {
+        id: 18, cat: "governance",
+        q_ms: "Bagaimana anda mengelakkan bias peribadi atau pengaruh 'groupthink' dalam mesyuarat dan pembuatan keputusan?",
+        a_ms: "Salah satu kekuatan saya ialah keperluan untuk berfikir sendiri dan menilai sesuatu idea secara bebas sebelum bersetuju (Observing 91%, Logical 91%). Saya mengambil masa untuk meneliti fakta dan implikasi sebelum menyimpulkan pandangan, serta menggalakkan ahli pasukan menyuarakan pendapat jujur mereka.",
+        q_en: "How do you prevent personal bias or 'groupthink' in meetings and decision-making?",
+        a_en: "One of my strengths is reflecting independently and evaluating ideas on their own merits before agreeing (Observing 91%, Logical 91%). I examine facts and implications before concluding and encourage team members to voice honest opinions."
+      },
+      {
+        id: 19, cat: "governance",
+        q_ms: "Bagaimana anda memantau akauntabiliti dan komitmen selepas sesuatu keputusan atau tugasan dipersetujui?",
+        a_ms: "Sebagai pemimpin yang memegang teguh komitmen (Reliable 94%, Purposeful 88%), saya menetapkan tanggungjawab dan garis masa yang jelas sejak awal, membuat semakan berkala yang fokus pada kemajuan tugasan, dan memastikan jangkaan yang sama dihormati oleh semua pihak.",
+        q_en: "How do you track accountability and commitments once a decision or task is agreed upon?",
+        a_en: "Holding commitments seriously (Reliable 94%, Purposeful 88%), I set clear responsibilities and timelines upfront, conduct focused periodic progress checks, and ensure the same standard is upheld by everyone."
+      },
+      {
+        id: 20, cat: "governance",
+        q_ms: "Bagaimana anda mengakui kesilapan sekiranya sesuatu keputusan atau perancangan tidak berjalan seperti yang diharapkan?",
+        a_ms: "Saya melihat pengakuan kesilapan secara terbuka dan berterus terang sebagai tanda integriti serta kematangan kepimpinan. Fokus saya ialah menilai punca secara objektif, membetulkan keadaan dengan cepat, dan mengambil iktibar supaya kesilapan yang sama tidak berulang.",
+        q_en: "How do you own up to mistakes if a decision or plan does not go as expected?",
+        a_en: "I view candidly acknowledging mistakes as a mark of integrity and leadership maturity. My focus is to analyse the root cause objectively, rectify the situation swiftly, and apply the lessons learned so it does not recur."
+      },
+      // 5. Communication & Conflict
+      {
+        id: 21, cat: "comm",
+        q_ms: "Bagaimana anda mengendalikan mesyuarat atau perbincangan yang mula melencong daripada agenda utama?",
+        a_ms: "Saya gemar perbincangan yang terfokus pada tugasan atau keputusan yang hendak dicapai. Apabila perbincangan mula melencong, saya mengembalikannya secara sopan dan berstruktur kepada agenda utama, sambil mencatat isu sampingan yang relevan untuk dibincangkan pada masa atau saluran yang sesuai.",
+        q_en: "How do you handle a meeting or discussion that starts going off on a tangent?",
+        a_en: "I prefer discussions focused on the project or decision at hand. When a discussion drifts, I politely and systematically steer it back to the agenda while parking relevant side issues for an appropriate follow-up channel."
+      },
+      {
+        id: 22, cat: "comm",
+        q_ms: "Bagaimana anda berhadapan dengan situasi atau individu yang bersikap konfrontasi, defensif, atau tidak sependapat?",
+        a_ms: "Dalam persona harian, saya mempunyai ketegasan (Tough 98%) yang tinggi tetapi tetap menghargai keharmonian (Collaborative 96%). Saya kekal tenang, tidak membalas emosi dengan emosi, menyatakan pendirian secara jelas dan berfakta, serta mencari titik persamaan supaya perbincangan kekal produktif.",
+        q_en: "How do you deal with confrontational, defensive, or strongly disagreeing individuals?",
+        a_en: "In my everyday persona, I combine high assertiveness (Tough 98%) with strong regard for harmony (Collaborative 96%). I stay calm, avoid reacting emotionally, state my position clearly with facts, and seek common ground to keep discussions productive."
+      },
+      {
+        id: 23, cat: "comm",
+        q_ms: "Dalam forum besar atau sesi soal jawab mengejut, bagaimana anda memastikan respons anda tepat dan berwibawa?",
+        a_ms: "Saya sedar bahawa saya perlu menyusun fikiran sebelum memberi respons agar tidak tersalah tafsir atau tergesa-gesa. Apabila perlu, saya merumuskan inti pati soalan, menjawab perkara yang sudah jelas dengan fakta, dan memastikan susulan yang tepat diberikan jika butiran lanjut perlu disemak terlebih dahulu.",
+        q_en: "In large forums or unexpected Q&A sessions, how do you ensure your response is accurate and authoritative?",
+        a_en: "I am aware I need a moment to organise my thoughts so I do not misrepresent my stance. When needed, I summarise the core question, address confirmed facts directly, and commit to following up accurately if further verification is required."
+      },
+      {
+        id: 24, cat: "comm",
+        q_ms: "Bagaimana anda membina hubungan kerja yang kukuh dengan rakan sejawat, pihak pengurusan atasan, serta agensi luar atau komuniti?",
+        a_ms: "Saya mudah berinteraksi dengan pelbagai lapisan masyarakat (Sociable 84%, Demonstrative 91%), menghormati peranan masing-masing, dan menepati janji serta masa. Kepercayaan terbina apabila orang lain melihat kita konsisten antara kata dan tindakan serta tulus membantu mencapai matlamat bersama.",
+        q_en: "How do you build strong working relationships with peers, senior management, external agencies, and the community?",
+        a_en: "I engage easily across diverse groups (Sociable 84%, Demonstrative 91%), respect each party's role, and keep my word and timelines. Trust grows when people see consistency between words and actions and genuine commitment to shared goals."
+      },
+      {
+        id: 25, cat: "comm",
+        q_ms: "Bagaimana anda menggalakkan ahli pasukan yang lebih pendiam atau berhati-hati untuk turut menyumbang idea?",
+        a_ms: "Saya cuba mewujudkan ruang perbincangan yang inklusif dan tidak menekan, memberi peluang kepada semua untuk berkongsi pandangan, serta menghargai idea mereka secara terbuka supaya mereka rasa selamat dan didengari.",
+        q_en: "How do you encourage quieter or more cautious team members to contribute ideas?",
+        a_en: "I create an inclusive, low-pressure environment, invite everyone to share their perspective, and openly acknowledge their contributions so they feel safe and heard."
+      },
+      // 6. Stress & Resilience
+      {
+        id: 26, cat: "stress",
+        q_ms: "Apakah tanda-tanda awal apabila anda berada di bawah tekanan tinggi (Overextended)?",
+        a_ms: "Berdasarkan profil saya, di bawah tekanan saya cenderung menjadi terlalu berhati-hati/menolak perubahan (Change Resistant 84%), terlalu meneliti butiran (Lost in the Details 81%), atau terlalu fokus pada satu matlamat (Goal Fixated 73%) hingga kurang melihat gambaran luas atau peluang baharu.",
+        q_en: "What are the early warning signs when you are under high pressure (Overextended)?",
+        a_en: "Based on my profile, under pressure I tend to become overly cautious or Change Resistant (84%), Lost in the Details (81%), or Goal Fixated (73%)—narrowing my vision and overlooking broader opportunities."
+      },
+      {
+        id: 27, cat: "stress",
+        q_ms: "Bagaimana anda mencegah diri daripada menjadi terlalu meneliti butiran kecil sehingga melambatkan gambaran besar?",
+        a_ms: "Saya mengingatkan diri untuk bertanya semula: 'Apakah matlamat utama yang sedang kita capai sekarang?' Menetapkan kriteria minimum yang mencukupi untuk bergerak ke hadapan membantu saya keluar daripada zon analisis berlebihan dan kembali fokus pada hasil.",
+        q_en: "How do you prevent yourself from getting lost in minor details at the expense of the bigger picture?",
+        a_en: "I pause and ask myself: 'What is the main goal we are trying to achieve right now?' Setting a 'good enough' threshold to move forward helps me break out of over-analysis and refocus on outcomes."
+      },
+      {
+        id: 28, cat: "stress",
+        q_ms: "Bagaimana anda mengurus risiko mengambil terlalu banyak kerja sendiri kerana sifat Reliable dan Collaborative yang tinggi?",
+        a_ms: "Saya sedar bahawa kesediaan membantu dan menepati janji boleh menyebabkan orang lain bergantung penuh kepada saya atau saya sendiri terbeban. Saya mengatasinya dengan menetapkan skop tugasan yang jelas, mengagihkan tanggungjawab mengikut kapasiti pasukan, dan memastikan perancangan kerja realistik.",
+        q_en: "How do you manage the risk of taking on too much work yourself due to high Reliable and Collaborative traits?",
+        a_en: "I recognise that dependability and willingness to help can lead to others relying too heavily on me or personal burnout. I mitigate this by defining clear task scopes, delegating according to team capacity, and keeping schedules realistic."
+      },
+      {
+        id: 29, cat: "stress",
+        q_ms: "Apakah rutin pemulihan (decompression) yang membantu anda mengekalkan kejernihan minda dan keseimbangan emosi?",
+        a_ms: "Saya memerlukan ruang masa tenang tersendiri atau bersama keluarga untuk menenangkan fikiran, mengimbas kembali hari yang dilalui, dan menyusun semula tenaga sebelum kembali berdepan komitmen seterusnya. Keseimbangan antara interaksi aktif dan waktu tenang sangat penting bagi saya.",
+        q_en: "What decompression routine helps you maintain mental clarity and emotional balance?",
+        a_en: "I need quiet time alone or with family to unwind, reflect on the day, and recharge before stepping back into new commitments. Balancing active social engagement with quiet solitude is essential for me."
+      },
+      {
+        id: 30, cat: "stress",
+        q_ms: "Jika anda diberi peluang berkongsi satu nasihat kepimpinan berdasarkan perjalanan dan profil diri anda kepada bakal Pegawai Pendidikan Islam, apakah nasihat tersebut?",
+        a_ms: "Kenali diri dan corak reaksi anda—terutamanya ketika tenang dan ketika tertekan. Pimpinlah dengan kejelasan matlamat, kebolehpercayaan, dan hormat kepada manusia, tetapi kekalkan keterbukaan minda agar ketegasan dan disiplin kita sentiasa membina, bukan menyekat pertumbuhan pasukan.",
+        q_en: "If you could share one leadership insight based on your journey and profile with future Islamic Education Officers, what would it be?",
+        a_en: "Know yourself and your reaction patterns—both when calm and under pressure. Lead with clarity of purpose, reliability, and respect for people, while staying open-minded so your discipline always builds up rather than restricts team growth."
+      }
+    ];
+
+    let currentLang = 'ms';
+    let currentCat = 'all';
+    let mastered = new Set(JSON.parse(localStorage.getItem('lumina_qa_mastered') || '[]'));
+
+    const uiText = {
+      ms: {
+        pageTitle: "Dashboard Soal Jawab (Q&A) Kepimpinan",
+        pageSubtitle: "Pegawai Pendidikan Islam Johor • Berasaskan Profil Lumina Spark (Mohd Faiz Bin Rohani)",
+        printBtn: "Cetak A4",
+        statTotalLabel: "Jumlah Soalan & Jawapan",
+        statTotalSub: "6 Domain Kepimpinan Utama",
+        statMasteredLabel: "Tahap Penguasaan",
+        statPersonaLabel: "Teras Persona (Everyday)",
+        statStressLabel: "Kewaspadaan Tekanan",
+        searchPlaceholder: "Cari soalan, kata kunci, atau kualiti Lumina...",
+        expandAll: "Buka Semua",
+        collapseAll: "Tutup Semua",
+        resetProgress: "Reset Tandaan",
+        answerLabel: "Cadangan Jawapan",
+        emptyMsg: "Tiada soalan yang sepadan dengan carian anda."
+      },
+      en: {
+        pageTitle: "Leadership Q&A Dashboard",
+        pageSubtitle: "Islamic Education Officer Johor • Based on Lumina Spark Profile (Mohd Faiz Bin Rohani)",
+        printBtn: "Print A4",
+        statTotalLabel: "Total Questions & Answers",
+        statTotalSub: "6 Core Leadership Domains",
+        statMasteredLabel: "Mastery Progress",
+        statPersonaLabel: "Core Persona (Everyday)",
+        statStressLabel: "Overextended Watchout",
+        searchPlaceholder: "Search questions, keywords, or Lumina qualities...",
+        expandAll: "Expand All",
+        collapseAll: "Collapse All",
+        resetProgress: "Reset Progress",
+        answerLabel: "Suggested Answer",
+        emptyMsg: "No questions match your search."
+      },
+      dual: {
+        pageTitle: "Dashboard Q&A Kepimpinan / Leadership Q&A",
+        pageSubtitle: "Pegawai Pendidikan Islam Johor • Lumina Spark Portrait (Mohd Faiz Bin Rohani)",
+        printBtn: "Cetak / Print A4",
+        statTotalLabel: "Jumlah Soalan / Total Q&A",
+        statTotalSub: "6 Domain / 6 Domains",
+        statMasteredLabel: "Penguasaan / Mastery",
+        statPersonaLabel: "Persona Harian / Everyday",
+        statStressLabel: "Tekanan / Overextended",
+        searchPlaceholder: "Cari / Search (BM atau EN)...",
+        expandAll: "Buka Semua / Expand",
+        collapseAll: "Tutup Semua / Collapse",
+        resetProgress: "Reset",
+        answerLabel: "Jawapan / Answer",
+        emptyMsg: "Tiada soalan ditemui / No matching questions found."
+      }
+    };
+
+    function updateStats() {
+      document.getElementById('statMastered').textContent = mastered.size;
+      const pct = Math.round((mastered.size / qaData.length) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function applyLanguageUI() {
+      const t = uiText[currentLang];
+      document.getElementById('pageTitle').textContent = t.pageTitle;
+      document.getElementById('pageSubtitle').textContent = t.pageSubtitle;
+      document.getElementById('printBtn').textContent = t.printBtn;
+      document.getElementById('statTotalLabel').textContent = t.statTotalLabel;
+      document.getElementById('statTotalSub').textContent = t.statTotalSub;
+      document.getElementById('statMasteredLabel').textContent = t.statMasteredLabel;
+      document.getElementById('statPersonaLabel').textContent = t.statPersonaLabel;
+      document.getElementById('statStressLabel').textContent = t.statStressLabel;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('expandAllBtn').textContent = t.expandAll;
+      document.getElementById('collapseAllBtn').textContent = t.collapseAll;
+      document.getElementById('resetProgressBtn').textContent = t.resetProgress;
+      renderChips();
+      renderList();
+    }
+
+    function renderChips() {
+      const wrap = document.getElementById('categoryChips');
+      wrap.innerHTML = '';
+      categories.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (currentCat === c.id ? ' active' : '');
+        btn.textContent = currentLang === 'en' ? c.en : (currentLang === 'ms' ? c.ms : `${c.ms} / ${c.en}`);
+        btn.onclick = () => {
+          currentCat = c.id;
+          renderChips();
+          renderList();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getCatLabel(catId) {
+      const found = categories.find(c => c.id === catId);
+      if (!found) return '';
+      if (currentLang === 'en') return found.en;
+      if (currentLang === 'ms') return found.ms;
+      return `${found.ms} • ${found.en}`;
+    }
+
+    function renderList() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const listEl = document.getElementById('qaList');
+      listEl.innerHTML = '';
+
+      const filtered = qaData.filter(item => {
+        const matchCat = currentCat === 'all' || item.cat === currentCat;
+        const text = `${item.q_ms} ${item.a_ms} ${item.q_en} ${item.a_en}`.toLowerCase();
+        const matchQuery = !query || text.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">${uiText[currentLang].emptyMsg}</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        const isMastered = mastered.has(item.id);
+        card.className = 'qa-card' + (isMastered ? ' mastered' : '');
+        card.dataset.id = item.id;
+
+        const qPrimary = currentLang === 'en' ? item.q_en : item.q_ms;
+        const qSecondary = currentLang === 'dual' ? `<div class="qa-q-secondary">${item.q_en}</div>` : '';
+
+        let bodyHtml = '';
+        if (currentLang === 'ms') {
+          bodyHtml = `<div class="answer-block"><div class="answer-label">Cadangan Jawapan (BM)</div><div class="answer-text">${item.a_ms}</div></div>`;
+        } else if (currentLang === 'en') {
+          bodyHtml = `<div class="answer-block"><div class="answer-label">Suggested Answer (EN)</div><div class="answer-text">${item.a_en}</div></div>`;
+        } else {
+          bodyHtml = `
+            <div class="answer-block"><div class="answer-label">Bahasa Melayu (BM)</div><div class="answer-text">${item.a_ms}</div></div>
+            <div class="answer-block"><div class="answer-label">English (EN)</div><div class="answer-text">${item.a_en}</div></div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="qa-header">
+            <span class="qa-badge">S${item.id}</span>
+            <div class="qa-title-wrap">
+              <span class="qa-cat-tag">${getCatLabel(item.cat)}</span>
+              <div class="qa-q">${qPrimary}</div>
+              ${qSecondary}
+            </div>
+            <div class="qa-controls">
+              <input type="checkbox" class="check-mastered" title="Tanda dikuasai / Mark mastered" ${isMastered ? 'checked' : ''} />
+              <span class="toggle-icon">▾</span>
+            </div>
+          </div>
+          <div class="qa-body">${bodyHtml}</div>
+        `;
+
+        const header = card.querySelector('.qa-header');
+        const checkbox = card.querySelector('.check-mastered');
+
+        checkbox.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (checkbox.checked) {
+            mastered.add(item.id);
+            card.classList.add('mastered');
+          } else {
+            mastered.delete(item.id);
+            card.classList.remove('mastered');
+          }
+          localStorage.setItem('lumina_qa_mastered', JSON.stringify([...mastered]));
+          updateStats();
+        });
+
+        header.addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLang = btn.dataset.lang;
+        applyLanguageUI();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderList);
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.qa-card').forEach(c => c.classList.add('open'));
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('.qa-card').forEach(c => c.classList.remove('open'));
+    });
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      mastered.clear();
+      localStorage.removeItem('lumina_qa_mastered');
+      updateStats();
+      renderList();
+    });
+
+    updateStats();
+    applyLanguageUI();
+  </script>
+</body>
+</html>

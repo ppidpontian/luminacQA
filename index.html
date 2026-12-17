@@ -394,12 +394,12 @@
     <section class="stats-grid">
       <div class="stat-card blue">
         <div class="stat-label" id="statTotalLabel">Jumlah Soalan &amp; Jawapan</div>
-        <div class="stat-value" id="statTotal">30</div>
-        <div class="stat-sub" id="statTotalSub">6 Domain Kepimpinan Utama</div>
+        <div class="stat-value" id="statTotal">60</div>
+        <div class="stat-sub" id="statTotalSub">12 Domain Kepimpinan Utama</div>
       </div>
       <div class="stat-card green">
         <div class="stat-label" id="statMasteredLabel">Tahap Penguasaan</div>
-        <div class="stat-value"><span id="statMastered">0</span> / 30</div>
+        <div class="stat-value"><span id="statMastered">0</span> / 60</div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       </div>
       <div class="stat-card red">
@@ -433,13 +433,19 @@
 
   <script>
     const categories = [
-      { id: "all", ms: "Semua Kategori (30)", en: "All Categories (30)" },
+      { id: "all", ms: "Semua Kategori (60)", en: "All Categories (60)" },
       { id: "strategic", ms: "1. Kepimpinan Strategik & Dasar", en: "1. Strategic Leadership & Policy" },
       { id: "supervision", ms: "2. Penyeliaan & Kualiti PdP", en: "2. Supervision & T&L Quality" },
       { id: "change", ms: "3. Perubahan & Pendigitalan", en: "3. Change & Digitalisation" },
       { id: "governance", ms: "4. Keputusan & Tadbir Urus", en: "4. Decisions & Governance" },
       { id: "comm", ms: "5. Komunikasi & Konflik", en: "5. Communication & Conflict" },
-      { id: "stress", ms: "6. Tekanan & Ketahanan Diri", en: "6. Stress & Resilience" }
+      { id: "stress", ms: "6. Tekanan & Ketahanan Diri", en: "6. Stress & Resilience" },
+      { id: "admin", ms: "7. Pengurusan Kewangan & Aset", en: "7. Financial & Asset Management" },
+      { id: "exams", ms: "8. Peperiksaan, Kurikulum & Kualiti", en: "8. Exams, Curriculum & Quality" },
+      { id: "stakeholders", ms: "9. Komuniti, PIBG & Agensi Luar", en: "9. Community, PTA & External Agencies" },
+      { id: "student", ms: "10. Sahsiah, Kebajikan & Kemenjadian Murid", en: "10. Character, Welfare & Student Outcomes" },
+      { id: "hr", ms: "11. Bakat, Penempatan & Disiplin Staf", en: "11. Talent, Placement & Staff Discipline" },
+      { id: "crisis", ms: "12. Pengurusan Krisis & Masa Depan", en: "12. Crisis Management & Future Vision" }
     ];
 
     const qaData = [
@@ -658,6 +664,222 @@
         a_ms: "Kenali diri dan corak reaksi anda—terutamanya ketika tenang dan ketika tertekan. Pimpinlah dengan kejelasan matlamat, kebolehpercayaan, dan hormat kepada manusia, tetapi kekalkan keterbukaan minda agar ketegasan dan disiplin kita sentiasa membina, bukan menyekat pertumbuhan pasukan.",
         q_en: "If you could share one leadership insight based on your journey and profile with future Islamic Education Officers, what would it be?",
         a_en: "Know yourself and your reaction patterns—both when calm and under pressure. Lead with clarity of purpose, reliability, and respect for people, while staying open-minded so your discipline always builds up rather than restricts team growth."
+      },
+      // 7. Financial & Asset Management
+      {
+        id: 31, cat: "admin",
+        q_ms: "Bagaimana anda memastikan pengurusan geran, peruntukan, dan rekod kewangan sekolah agama di daerah dilaksanakan secara telus dan mematuhi tatacara?",
+        a_ms: "Dengan gabungan Discipline Driven (92%), Structured (72%), dan Evidence-Based (62%), saya menekankan sistem rekod yang teratur, semakan dokumen sokongan yang lengkap, serta garis masa pelaporan yang jelas. Setiap perbelanjaan mesti sejajar dengan garis panduan dan memberi impak langsung kepada kemaslahatan murid dan pengoperasian sekolah.",
+        q_en: "How do you ensure grants, allocations, and financial records of religious schools in the district are managed transparently and in compliance with procedures?",
+        a_en: "With a combination of Discipline Driven (92%), Structured (72%), and Evidence-Based (62%), I emphasise organised record-keeping, complete supporting documentation, and clear reporting timelines. Every expenditure must comply with guidelines and directly benefit student welfare and school operations."
+      },
+      {
+        id: 32, cat: "admin",
+        q_ms: "Apa tindakan anda jika mendapati sesebuah sekolah mengalami kelewatan menghantar laporan kewangan atau dokumen audit?",
+        a_ms: "Saya menghubungi pihak sekolah dengan pendekatan berhemah dan empati (Empathetic 81%) untuk memahami punca sebenar—sama ada kekangan staf, kurang faham format, atau beban tugas. Selepas itu, saya menetapkan jadual sokongan dan tarikh akhir baharu yang tegas (Reliable 94%) agar isu pematuhan tidak berlarutan.",
+        q_en: "What action do you take if a school delays submitting financial reports or audit documents?",
+        a_en: "I reach out tactfully with empathy (Empathetic 81%) to identify the root cause—whether staffing shortages, format confusion, or heavy workload. I then set clear support steps and a firm revised deadline (Reliable 94%) so compliance issues do not drag on."
+      },
+      {
+        id: 33, cat: "admin",
+        q_ms: "Bagaimana anda mengutamakan permohonan penyelenggaraan infrastruktur sekolah apabila bajet yang tersedia adalah terhad?",
+        a_ms: "Saya menggunakan penilaian berasaskan fakta dan logik (Logical 91%, Evidence-Based 62%): keselamatan murid dan guru sentiasa menjadi keutamaan nombor satu, diikuti kemudahan yang menjejaskan PdP secara langsung. Keputusan keutamaan didokumenkan dengan jelas agar adil dan boleh dipertanggungjawabkan.",
+        q_en: "How do you prioritise school infrastructure maintenance requests when available budgets are limited?",
+        a_en: "I apply a fact-based, logical assessment (Logical 91%, Evidence-Based 62%): student and teacher safety always come first, followed by facilities directly impacting teaching and learning. Prioritisation decisions are clearly documented to remain fair and accountable."
+      },
+      {
+        id: 34, cat: "admin",
+        q_ms: "Bagaimana anda mengurangkan karenah birokrasi dalam proses semakan dokumen pentadbiran tanpa mengorbankan integriti?",
+        a_ms: "Walaupun saya menghargai ketertiban (Structured 72%), saya juga sedar bahawa prosedur yang berlebihan boleh menjadi penghalang tindakan. Saya meneliti proses yang berulang, menggunakan templat digital yang seragam, dan mengekalkan titik semakan kawalan yang benar-benar kritikal sahaja.",
+        q_en: "How do you reduce bureaucratic red tape in administrative document reviews without sacrificing integrity?",
+        a_en: "Although I value order (Structured 72%), I recognise that excessive procedures can slow action. I review repetitive steps, introduce standardised digital templates, and retain only the control checkpoints that are truly critical."
+      },
+      {
+        id: 35, cat: "admin",
+        q_ms: "Bagaimana anda membimbing pentadbir sekolah supaya lebih cekap dalam pengurusan aset dan inventori?",
+        a_ms: "Saya menggalakkan perkongsian amalan baik antara sekolah yang cemerlang pengurusan asetnya dengan sekolah yang memerlukan bimbingan (Collaborative 96%), disokong dengan senarai semak ringkas dan pemantauan berkala yang membina.",
+        q_en: "How do you coach school administrators to be more efficient in asset and inventory management?",
+        a_en: "I facilitate best-practice sharing between schools excelling in asset management and those needing guidance (Collaborative 96%), supported by concise checklists and constructive periodic monitoring."
+      },
+      // 8. Exams, Curriculum & Quality
+      {
+        id: 36, cat: "exams",
+        q_ms: "Bagaimana anda mengurus proses perpindahan pusat peperiksaan atau pelarasan calon secara adil dan tepat pada masanya?",
+        a_ms: "Urusan peperiksaan menuntut ketepatan tinggi dan kepatuhan garis masa. Dengan Reliable (94%) dan Evidence-Based (62%), saya memastikan setiap permohonan disemak berdasarkan kelayakan, dokumen sokongan, dan kapasiti pusat, serta dimaklumkan segera kepada pihak sekolah dan ibu bapa.",
+        q_en: "How do you manage examination centre transfers or candidate adjustments fairly and on time?",
+        a_en: "Examination matters require high accuracy and strict adherence to timelines. With Reliable (94%) and Evidence-Based (62%), I verify every application against eligibility criteria, supporting documents, and centre capacity, communicating decisions promptly to schools and parents."
+      },
+      {
+        id: 37, cat: "exams",
+        q_ms: "Bagaimana anda memastikan keseragaman kualiti pengajaran Jawi, Bahasa Arab, dan subjek agama merentas semua sekolah di bawah seliaan?",
+        a_ms: "Saya menggabungkan perancangan kurikulum yang terstruktur dengan sesi bimbingan berfokus, perkongsian bahan PdP yang berkualiti, serta analisis data pencapaian murid untuk mengenal pasti sekolah atau mata pelajaran yang memerlukan intervensi khusus.",
+        q_en: "How do you ensure consistent teaching quality in Jawi, Arabic, and Islamic subjects across all schools under your supervision?",
+        a_en: "I combine structured curriculum planning with focused coaching, sharing quality teaching resources, and analysing student achievement data to pinpoint schools or subjects needing targeted intervention."
+      },
+      {
+        id: 38, cat: "exams",
+        q_ms: "Apabila keputusan peperiksaan daerah menurun bagi sesuatu subjek, apakah langkah kepimpinan anda?",
+        a_ms: "Saya tidak terus menuding jari kepada guru. Sebaliknya, saya mengumpulkan data secara objektif (Evidence-Based 62%), berbincang bersama ketua panitia dan guru berpengalaman (Collaborative 96%), mengenal pasti topik lemah, dan merangka pelan intervensi jangka pendek yang terukur.",
+        q_en: "When district exam results drop for a particular subject, what are your leadership steps?",
+        a_en: "I avoid blaming teachers immediately. Instead, I gather data objectively (Evidence-Based 62%), consult subject panels and experienced teachers (Collaborative 96%), identify weak topics, and design a measurable short-term intervention plan."
+      },
+      {
+        id: 39, cat: "exams",
+        q_ms: "Bagaimana anda menggalakkan guru menggunakan kaedah PdP yang kreatif dan relevan sambil mematuhi sukatan pelajaran?",
+        a_ms: "Saya memanfaatkan sisi Imaginative (70%) untuk meraikan idea baharu daripada guru, namun memastikan setiap inovasi kekal sejajar dengan objektif pembelajaran dan sukatan rasmi. Guru yang berjaya mencipta bahan kreatif akan diiktiraf sebagai contoh rujukan.",
+        q_en: "How do you encourage teachers to use creative and relevant teaching methods while adhering to the syllabus?",
+        a_en: "I draw on my Imaginative (70%) side to welcome fresh ideas from teachers, while ensuring innovations stay aligned with learning objectives and the official syllabus. Teachers who develop effective creative resources are recognised as peer references."
+      },
+      {
+        id: 40, cat: "exams",
+        q_ms: "Bagaimana anda menjaga integriti pengurusan soalan dan keselamatan pengendalian peperiksaan?",
+        a_ms: "Saya menguatkuasakan prosedur keselamatan secara tegas tanpa kompromi (Discipline Driven 92%, Tough 98% dalam persona harian), memastikan hanya pihak yang diberi kuasa mempunyai akses, dan sentiasa mengingatkan warga pendidik bahawa integriti adalah amanah utama.",
+        q_en: "How do you safeguard the integrity of exam papers and examination handling security?",
+        a_en: "I enforce security protocols firmly without compromise (Discipline Driven 92%, Tough 98% in my everyday persona), restrict access strictly to authorised personnel, and consistently remind educators that integrity is a sacred trust."
+      },
+      // 9. Community, PTA & External Agencies
+      {
+        id: 41, cat: "stakeholders",
+        q_ms: "Bagaimana anda mengurus aduan ibu bapa yang emosional atau tidak berpuas hati terhadap pihak sekolah?",
+        a_ms: "Saya mendengar dengan tenang dan penuh hormat terlebih dahulu (Empathetic 81%, Accommodating 73%) agar mereka rasa didengari, tanpa membuat janji tergesa-gesa. Kemudian saya menyiasat fakta daripada kedua-dua belah pihak secara objektif sebelum memberikan maklum balas yang jelas dan berfakta.",
+        q_en: "How do you handle emotional or dissatisfied parents submitting complaints against a school?",
+        a_en: "I listen calmly and respectfully first (Empathetic 81%, Accommodating 73%) so they feel heard, without making hasty promises. I then verify facts objectively from both sides before delivering a clear, evidence-based response."
+      },
+      {
+        id: 42, cat: "stakeholders",
+        q_ms: "Bagaimana anda membina kerjasama strategik dengan PIBG, masjid, surau, dan komuniti setempat?",
+        a_ms: "Saya mudah mesra dan menghargai sumbangan orang lain (Sociable 84%, Collaborative 96%). Saya melibatkan mereka sebagai rakan strategik sejak awal perancangan program, bukan sekadar meminta sumbangan, serta sentiasa mengiktiraf peranan mereka di hadapan umum.",
+        q_en: "How do you build strategic partnerships with PTAs, mosques, suraus, and the local community?",
+        a_en: "I am approachable and genuinely value others' contributions (Sociable 84%, Collaborative 96%). I involve them as strategic partners from the planning stage rather than merely requesting funds, and publicly acknowledge their role."
+      },
+      {
+        id: 43, cat: "stakeholders",
+        q_ms: "Apakah pendekatan anda ketika menyelaras program bersama agensi kerajaan lain atau badan bukan kerajaan (NGO)?",
+        a_ms: "Saya memastikan skop kerjasama, peranan setiap pihak, dan matlamat bersama dinyatakan dengan jelas sejak awal. Sifat Reliable (94%) dan penghormatan terhadap masa membantu membina kepercayaan profesional agar kerjasama dapat diteruskan secara mampan.",
+        q_en: "What is your approach when coordinating programmes with other government agencies or NGOs?",
+        a_en: "I ensure the scope, each party's role, and shared objectives are clearly defined upfront. Being Reliable (94%) and respecting timelines builds professional trust so partnerships remain sustainable."
+      },
+      {
+        id: 44, cat: "stakeholders",
+        q_ms: "Bagaimana anda mengekalkan imej profesional Jabatan/Pejabat Pendidikan Islam dalam majlis rasmi dan interaksi awam?",
+        a_ms: "Saya mengutamakan pertuturan yang sopan, berstruktur, dan berasas (Observing 91%, Logical 91%), serta memastikan penampilan, ketepatan masa, dan adab sentiasa mencerminkan nilai murni Islam dan profesionalisme perkhidmatan awam.",
+        q_en: "How do you maintain the professional image of the Islamic Education Department/Office at official events and in public interactions?",
+        a_en: "I prioritise polite, structured, and well-reasoned communication (Observing 91%, Logical 91%), ensuring conduct, punctuality, and etiquette consistently reflect Islamic values and public service professionalism."
+      },
+      {
+        id: 45, cat: "stakeholders",
+        q_ms: "Bagaimana anda menangani situasi apabila wujud campur tangan pihak luar yang cuba mempengaruhi keputusan pentadbiran?",
+        a_ms: "Saya menghormati pandangan semua pihak tetapi berpegang teguh kepada peraturan, kriteria objektif, dan prinsip keadilan. Dengan ketegasan yang berhemah (Tough 98% dalam mod harian), saya menjelaskan alasan keputusan secara profesional tanpa menyinggung perasaan.",
+        q_en: "How do you handle situations where external parties try to unduly influence administrative decisions?",
+        a_en: "I respect everyone's views but stand firm on regulations, objective criteria, and fairness. With tactful firmness (Tough 98% in everyday mode), I explain the rationale behind decisions professionally without causing unnecessary friction."
+      },
+      // 10. Character, Welfare & Student Outcomes
+      {
+        id: 46, cat: "student",
+        q_ms: "Bagaimana anda memastikan pendidikan Islam tidak sekadar berorientasikan peperiksaan, tetapi benar-benar membentuk adab dan akhlak murid?",
+        a_ms: "Peperiksaan penting sebagai pengukur kefahaman, namun matlamat lebih besar ialah pembentukan insan. Saya menggalakkan sekolah mengintegrasikan nilai adab dalam rutin harian, keteladanan guru, dan aktiviti kokurikulum yang memberi pengalaman bermakna kepada murid.",
+        q_en: "How do you ensure Islamic education is not merely exam-oriented, but genuinely shapes students' character and manners (adab)?",
+        a_en: "Exams matter as a measure of understanding, yet the larger goal is holistic character building. I encourage schools to integrate adab into daily routines, teacher role-modelling, and co-curricular activities that create meaningful experiences."
+      },
+      {
+        id: 47, cat: "student",
+        q_ms: "Apa peranan anda dalam menangani isu disiplin atau cabaran sosial dalam kalangan murid masa kini?",
+        a_ms: "Saya memilih pendekatan bersepadu: tegas terhadap batas disiplin supaya persekitaran belajar selamat, namun penuh empati (Empathetic 81%) dalam usaha bimbingan dan pemulihan bersama kaunselor serta ibu bapa.",
+        q_en: "What is your role in addressing discipline issues or modern social challenges among students?",
+        a_en: "I favour an integrated approach: firm on disciplinary boundaries to keep learning environments safe, yet empathetic (Empathetic 81%) in guiding and rehabilitating students alongside counsellors and parents."
+      },
+      {
+        id: 48, cat: "student",
+        q_ms: "Bagaimana anda menyokong murid daripada keluarga kurang berkemampuan atau berkeperluan khas dalam sistem pendidikan Islam?",
+        a_ms: "Saya memastikan data kebajikan murid sentiasa dikemas kini dan tepat supaya bantuan disalurkan kepada yang benar-benar layak tanpa keciciran. Kepekaan terhadap manusia mendorong saya melihat setiap angka sebagai nyawa dan masa depan seorang anak.",
+        q_en: "How do you support students from low-income families or with special needs within the Islamic education system?",
+        a_en: "I ensure student welfare data stays accurate and up to date so aid reaches those genuinely in need without anyone falling through the cracks. People-focused empathy reminds me that every statistic represents a child's future."
+      },
+      {
+        id: 49, cat: "student",
+        q_ms: "Bagaimana anda menggalakkan pembangunan kepimpinan dalam kalangan murid di sekolah agama?",
+        a_ms: "Saya menyokong program yang memberi peluang kepada murid memikul tanggungjawab kecil, bekerja dalam pasukan, dan menyuarakan idea secara beradab—kerana nilai kepimpinan dan amanah dibentuk melalui pengalaman sebenar.",
+        q_en: "How do you encourage student leadership development in religious schools?",
+        a_en: "I support programmes that give students real responsibilities, teamwork opportunities, and platforms to express ideas respectfully—because leadership and trustworthiness are forged through authentic experience."
+      },
+      {
+        id: 50, cat: "student",
+        q_ms: "Apakah ukuran kejayaan sebenar seorang Pegawai Pendidikan Islam bagi anda?",
+        a_ms: "Kejayaan sebenar bukan hanya pada pencapaian KPI di atas kertas, tetapi apabila guru rasa disokong dan bersemangat mengajar, sekolah beroperasi dengan tertib dan berintegriti, serta murid membesar dengan ilmu yang bermanfaat dan akhlak yang mulia.",
+        q_en: "What is the true measure of success for an Islamic Education Officer to you?",
+        a_en: "True success goes beyond KPIs on paper—it is seen when teachers feel supported and inspired, schools operate with order and integrity, and students grow with beneficial knowledge and noble character."
+      },
+      // 11. Talent, Placement & Staff Discipline
+      {
+        id: 51, cat: "hr",
+        q_ms: "Bagaimana anda memastikan urusan penempatan atau pertukaran guru dibuat secara adil dan telus?",
+        a_ms: "Saya menilai berdasarkan keperluan perkhidmatan, keseimbangan opsyen, rekod data sekolah (Evidence-Based 62%), serta mempertimbangkan faktor kemanusiaan yang sah (Empathetic 81%). Kriteria yang jelas membantu mengurangkan spekulasi dan meningkatkan penerimaan.",
+        q_en: "How do you ensure teacher placement or transfer decisions are made fairly and transparently?",
+        a_en: "I assess service needs, subject-option balance, and school data records (Evidence-Based 62%), while considering legitimate humanitarian factors (Empathetic 81%). Clear criteria reduce speculation and build acceptance."
+      },
+      {
+        id: 52, cat: "hr",
+        q_ms: "Bagaimana anda mengenal pasti dan membangunkan potensi guru atau pegawai pelapis untuk peranan kepimpinan masa hadapan?",
+        a_ms: "Saya memerhatikan konsistensi komitmen, keupayaan bekerja dalam pasukan, dan kematangan berfikir mereka. Saya memberi peluang tugas berperingkat serta bimbingan terbuka (Collaborative 96%) sambil mengiktiraf sumbangan mereka tanpa berasa tercabar.",
+        q_en: "How do you identify and develop high-potential teachers or officers for future leadership roles?",
+        a_en: "I observe their consistency in meeting commitments, teamwork, and maturity of thought. I provide progressive stretch assignments and open coaching (Collaborative 96%), acknowledging their achievements genuinely."
+      },
+      {
+        id: 53, cat: "hr",
+        q_ms: "Bagaimana anda menangani kes ketidakpatuhan masa, ketidakhadiran, atau pelanggaran disiplin staf?",
+        a_ms: "Saya mengikut saluran rasmi secara objektif dan adil: menyemak fakta dan rekod kehadiran terlebih dahulu, mengadakan sesi perbincangan bersemuka secara berterus terang namun profesional, serta mengambil tindakan pembetulan mengikut peraturan tanpa pilih kasih.",
+        q_en: "How do you address cases of tardiness, absenteeism, or staff disciplinary breaches?",
+        a_en: "I follow official channels objectively and fairly: verifying facts and attendance records first, holding candid yet professional one-to-one discussions, and taking corrective action consistently according to regulations."
+      },
+      {
+        id: 54, cat: "hr",
+        q_ms: "Bagaimana anda mengurus pasukan yang mempunyai campuran generasi (guru senior berpengalaman dan guru muda celik teknologi)?",
+        a_ms: "Saya menggalakkan sikap saling menghormati kekuatan masing-masing: guru senior membawa hikmah pengalaman dan ketertiban, manakala guru muda membawa tenaga segar dan kemahiran digital. Menggabungkan kedua-duanya menghasilkan pasukan yang seimbang.",
+        q_en: "How do you manage a multi-generational team (experienced senior teachers and tech-savvy young teachers)?",
+        a_en: "I foster mutual respect for each group's strengths: senior teachers bring wisdom, experience, and stability, while younger teachers bring fresh energy and digital fluency. Blending both creates a well-balanced team."
+      },
+      {
+        id: 55, cat: "hr",
+        q_ms: "Bagaimana anda memastikan beban kerja antara ahli pasukan di pejabat diagihkan dengan saksama?",
+        a_ms: "Saya menyemak kapasiti semasa setiap ahli dan mengelakkan kecenderungan membebankan individu yang paling rajin dan boleh diharap sahaja—termasuk diri saya sendiri. Agihan yang jelas mengurangkan risiko keletihan (burnout).",
+        q_en: "How do you ensure workload is distributed equitably among office team members?",
+        a_en: "I review each member's current capacity and avoid piling extra work solely on the most dependable individuals—including myself. Clear, balanced delegation reduces burnout risk."
+      },
+      // 12. Crisis Management & Future Vision
+      {
+        id: 56, cat: "crisis",
+        q_ms: "Apabila berlaku bencana alam seperti banjir yang menjejaskan sekolah agama di Johor, apakah langkah pertama anda sebagai pemimpin?",
+        a_ms: "Keselamatan nyawa warga sekolah adalah keutamaan mutlak. Saya segera mengaktifkan penyelarasan maklumat pantas bersama pihak sekolah dan agensi berkaitan, mengemas kini data kerosakan serta keperluan segera, dan memastikan pelan kelangsungan pembelajaran disediakan selepas situasi stabil.",
+        q_en: "When a natural disaster such as flooding affects religious schools in Johor, what are your first steps as a leader?",
+        a_en: "The safety of students and staff is the absolute priority. I immediately activate rapid information coordination with schools and relevant agencies, document damages and urgent needs, and ensure a learning continuity plan is prepared once conditions stabilise."
+      },
+      {
+        id: 57, cat: "crisis",
+        q_ms: "Bagaimana anda mengurus penyebaran maklumat palsu atau isu tular (viral) yang melibatkan institusi pendidikan Islam?",
+        a_ms: "Saya kekal tenang dan mengelak daripada bertindak balas secara emosi. Langkah saya ialah mengesahkan fakta sebenar secara pantas (Evidence-Based 62%), memaklumkan pihak pengurusan atasan, dan mengeluarkan penjelasan rasmi yang tepat, sopan, dan teratur melalui saluran yang sah.",
+        q_en: "How do you handle the spread of misinformation or viral issues involving Islamic educational institutions?",
+        a_en: "I stay calm and avoid emotional reactions. I rapidly verify the actual facts (Evidence-Based 62%), brief senior management, and issue an accurate, courteous, and measured official clarification through authorised channels."
+      },
+      {
+        id: 58, cat: "crisis",
+        q_ms: "Jika diberi mandat untuk mengetuai penstrukturan semula organisasi pendidikan Islam (contohnya naik taraf bahagian kepada jabatan), apakah fokus utama anda?",
+        a_ms: "Fokus saya ialah kejelasan fungsi setiap unit, kelancaran rantaian arahan dan autoriti, pengoptimuman sumber manusia, serta unjuran implikasi kewangan yang realistik. Dengan struktur yang tersusun dan pelan peralihan berfasa, transformasi akan memperkukuh penyampaian perkhidmatan.",
+        q_en: "If mandated to lead an organisational restructuring in Islamic education (e.g., upgrading a division to a department), what would be your primary focus?",
+        a_en: "My focus would be clarity of departmental functions, streamlined authority and command lines, optimal staffing, and realistic financial projections. With a well-organised structure and phased transition plan, restructuring strengthens service delivery."
+      },
+      {
+        id: 59, cat: "crisis",
+        q_ms: "Bagaimana anda mengekalkan relevansi dan daya saing sistem pendidikan Islam Johor dalam tempoh 5 hingga 10 tahun akan datang?",
+        a_ms: "Dengan menggabungkan kekuatan teras akidah dan akhlak bersama kecekapan tadbir urus moden, pendigitalan data yang bersepadu, serta pembangunan profesional guru secara berterusan. Kita perlu bersikap terbuka terhadap inovasi yang terbukti memberi nilai tambah.",
+        q_en: "How do you keep Johor's Islamic education system relevant and competitive over the next 5 to 10 years?",
+        a_en: "By combining core foundations of faith and character with modern governance, integrated digital data systems, and continuous teacher professional development—staying open to innovations that demonstrably add value."
+      },
+      {
+        id: 60, cat: "crisis",
+        q_ms: "Apakah legasi kepimpinan yang ingin anda tinggalkan sepanjang perkhidmatan dalam bidang Pendidikan Islam di Johor?",
+        a_ms: "Saya ingin dikenang sebagai pemimpin yang boleh diharap, adil, dan mempermudahkan urusan orang lain—seorang yang membina sistem kerja yang teratur agar ia terus berfungsi dengan baik walaupun tanpa kehadiran saya, serta memartabatkan martabat warga pendidik dan kemenjadian murid.",
+        q_en: "What leadership legacy do you hope to leave from your service in Islamic Education in Johor?",
+        a_en: "I hope to be remembered as a reliable, fair leader who makes things easier for others—someone who builds orderly systems that keep functioning smoothly beyond my tenure, while elevating educators' dignity and student outcomes."
       }
     ];
 
@@ -671,7 +893,7 @@
         pageSubtitle: "Pegawai Pendidikan Islam Johor • Berasaskan Profil Lumina Spark (Mohd Faiz Bin Rohani)",
         printBtn: "Cetak A4",
         statTotalLabel: "Jumlah Soalan & Jawapan",
-        statTotalSub: "6 Domain Kepimpinan Utama",
+        statTotalSub: "12 Domain Kepimpinan Utama",
         statMasteredLabel: "Tahap Penguasaan",
         statPersonaLabel: "Teras Persona (Everyday)",
         statStressLabel: "Kewaspadaan Tekanan",
@@ -687,7 +909,7 @@
         pageSubtitle: "Islamic Education Officer Johor • Based on Lumina Spark Profile (Mohd Faiz Bin Rohani)",
         printBtn: "Print A4",
         statTotalLabel: "Total Questions & Answers",
-        statTotalSub: "6 Core Leadership Domains",
+        statTotalSub: "12 Core Leadership Domains",
         statMasteredLabel: "Mastery Progress",
         statPersonaLabel: "Core Persona (Everyday)",
         statStressLabel: "Overextended Watchout",
@@ -703,7 +925,7 @@
         pageSubtitle: "Pegawai Pendidikan Islam Johor • Lumina Spark Portrait (Mohd Faiz Bin Rohani)",
         printBtn: "Cetak / Print A4",
         statTotalLabel: "Jumlah Soalan / Total Q&A",
-        statTotalSub: "6 Domain / 6 Domains",
+        statTotalSub: "12 Domain / 12 Domains",
         statMasteredLabel: "Penguasaan / Mastery",
         statPersonaLabel: "Persona Harian / Everyday",
         statStressLabel: "Tekanan / Overextended",
